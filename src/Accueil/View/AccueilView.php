@@ -9,7 +9,7 @@ class AccueilView extends Vue
         ob_start();
         ?>
         <h1>Photographe pour vos événements</h1>
-        <p>Karl vous accompagne pour vos mariages, anniversaires et autres événements.</p>
+        <p>Remember vous accompagne pour vos mariages, anniversaires et autres événements.</p>
         <p>Découvrez les packs proposés et préparez votre demande de réservation.</p>
         <a href="index.php?module=catalogue&route=liste">Consulter les packs</a>
         <?php
