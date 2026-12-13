@@ -28,11 +28,11 @@ abstract class Controleur
     {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             header('Allow: POST');
-            $this->erreur(405, 'Cette action demande un formulaire.');
+            $this->erreur(405, 'Cette action attend un formulaire envoyé en POST.');
         }
 
         if (!Csrf::verifier($_POST['csrf'] ?? null)) {
-            $this->erreur(403, 'Le formulaire a expiré. Rechargez la page puis réessayez.');
+            $this->erreur(403, 'Le formulaire est invalide. Rechargez la page et réessayez.');
         }
     }
 
@@ -47,7 +47,7 @@ abstract class Controleur
         http_response_code($statut);
         ob_start();
         require __DIR__ . '/templates/erreur.php';
-        Template::afficher('Une erreur est survenue', ob_get_clean());
+        Template::afficher('Impossible de continuer', ob_get_clean());
         exit;
     }
 }
