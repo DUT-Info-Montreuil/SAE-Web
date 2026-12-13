@@ -8,6 +8,7 @@ if (PHP_SAPI !== 'cli') {
 date_default_timezone_set('Europe/Paris');
 $base = getenv('REMEMBER_BASE') ?: __DIR__ . '/../data/remember.sqlite';
 $uploads = getenv('REMEMBER_UPLOADS') ?: __DIR__ . '/../data/uploads';
+$images = __DIR__ . '/../public/images';
 $pdo = new PDO('sqlite:' . $base);
 $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 $pdo->exec(file_get_contents(__DIR__ . '/../data/schema.sql'));
@@ -17,10 +18,41 @@ if ((int) $pdo->query('SELECT COUNT(*) FROM photographe')->fetchColumn() > 0) {
     exit;
 }
 
-if (!is_dir($uploads)) {
-    mkdir($uploads, 0775, true);
+$photosDemo = [
+    1 => [
+        ['mariage.jpg', 'Reportage de mariage'],
+        ['bouquet.jpg', 'Bouquet de la mariée'],
+        ['alliances.jpg', 'Détail des alliances']
+    ],
+    2 => [
+        ['famille.jpg', 'Séance en famille'],
+        ['portrait-foret.jpg', 'Portrait en forêt'],
+        ['portrait-soir.jpg', 'Portrait à la tombée du jour']
+    ],
+    3 => [
+        ['conference.jpg', 'Public d’une conférence'],
+        ['rencontres.jpg', 'Rencontre professionnelle'],
+        ['public-evenement.jpg', 'Ambiance d’un événement']
+    ]
+];
+
+foreach ($photosDemo as $galerie) {
+    foreach ($galerie as [$source, $legende]) {
+        $chemin = $images . '/' . $source;
+        $info = @getimagesize($chemin);
+
+        if (!$info || $info['mime'] !== 'image/jpeg') {
+            fwrite(STDERR, "Photo de démonstration manquante ou illisible : public/images/$source\n");
+            exit(1);
+        }
+    }
 }
 
+$creations = [];
+if (!is_dir($uploads) && !@mkdir($uploads, 0775, true)) {
+    fwrite(STDERR, "Impossible de créer le dossier des photos : $uploads\n");
+    exit(1);
+}
 $pdo->beginTransaction();
 
 try {
@@ -48,15 +80,19 @@ try {
             $requete->execute([$id, $date . ' 09:00', $date . ' 18:00']);
         }
 
-        foreach (['mariage.jpg', 'famille.jpg', 'evenement.jpg'] as $ordre => $source) {
-            $fichier = 'demo-' . $id . '-' . $ordre . '.jpg';
+        foreach ($photosDemo[$id] as $ordre => [$source, $legende]) {
+            $fichier = 'demo-v2-' . $id . '-' . $ordre . '.jpg';
 
-            if (!copy(__DIR__ . '/../public/images/' . $source, $uploads . '/' . $fichier)) {
-                throw new RuntimeException('Photo de démonstration manquante : ' . $source);
+            $destination = $uploads . '/' . $fichier;
+            if (!file_exists($destination)) {
+                $creations[] = $destination;
+            }
+            if (!@copy($images . '/' . $source, $destination)) {
+                throw new RuntimeException('Impossible de copier la photo de démonstration : ' . $source);
             }
 
             $requete = $pdo->prepare('INSERT INTO photo (id_photographe, fichier, legende, ordre, demonstration) VALUES (?, ?, ?, ?, 1)');
-            $requete->execute([$id, $fichier, 'Image de démonstration — ' . ['Mariage', 'Famille', 'Événement'][$ordre], $ordre]);
+            $requete->execute([$id, $fichier, $legende, $ordre]);
         }
     }
 
@@ -82,5 +118,11 @@ try {
     echo "samir@example.test / samir123!\n";
 } catch (Throwable $erreur) {
     $pdo->rollBack();
-    throw $erreur;
+    foreach ($creations as $chemin) {
+        if (is_file($chemin)) {
+            unlink($chemin);
+        }
+    }
+    fwrite(STDERR, $erreur->getMessage() . PHP_EOL);
+    exit(1);
 }
