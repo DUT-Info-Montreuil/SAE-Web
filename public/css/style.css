@@ -8,15 +8,51 @@ body {
 }
 
 .surtitre {
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
 }
 
-.titre-accueil {
-    max-width: 16ch;
+.card {
+    border-radius: 0.9rem;
 }
 
-.card {
-    border-radius: 0.75rem;
+.hero-photo {
+    height: 390px;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 1rem;
+}
+
+.photo-carte {
+    height: 220px;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 0.9rem 0.9rem 0 0;
+}
+
+.photo-portfolio {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 0.7rem;
+}
+
+.panneau-etroit {
+    max-width: 700px;
+}
+
+.texte-multiligne {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.table-responsive {
+    border-radius: 0.7rem;
+}
+
+@media (max-width: 575px) {
+    .hero-photo {
+        height: 260px;
+    }
 }
