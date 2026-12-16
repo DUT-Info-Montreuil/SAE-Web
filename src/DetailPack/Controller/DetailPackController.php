@@ -12,6 +12,13 @@ class DetailPackController extends Controleur
         $repository = new DetailPackRepository();
         $pack = $id === null ? null : $repository->findById($id);
 
+        /*if ($id === null) {
+            $pack = null;
+        } else {
+            $pack = $repository->findById($id);
+        }
+        */    
+
         if ($pack === null) {
             $this->erreur(404, 'Pack introuvable.');
         }
