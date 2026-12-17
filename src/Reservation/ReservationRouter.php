@@ -8,16 +8,12 @@ class ReservationRouter
     {
         $controleur = new ReservationController();
         $route = $_GET['route'] ?? 'formulaire';
+        $routes = ['formulaire', 'ajouter', 'planning', 'ajouter_disponibilite', 'supprimer_disponibilite', 'bloquer', 'debloquer', 'gerer', 'detail', 'decider'];
 
-        switch ($route) {
-            case 'formulaire':
-                $controleur->formulaire();
-                break;
-            case 'verifier':
-                $controleur->verifier();
-                break;
-            default:
-                $controleur->erreur(404, 'Page introuvable.');
+        if (!is_string($route) || !in_array($route, $routes, true)) {
+            $controleur->erreur(404, 'Page introuvable.');
         }
+
+        $controleur->$route();
     }
 }
