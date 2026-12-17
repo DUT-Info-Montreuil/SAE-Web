@@ -5,9 +5,17 @@ require_once __DIR__ . '/Pack.php';
 
 class DetailPackRepository extends BDD
 {
-    public function findById(int $id): ?Pack
+    public function findById(int $id, bool $public = true): ?Pack
     {
-        $requete = self::$pdo->prepare('SELECT * FROM pack WHERE id = :id AND actif = 1');
+        $sql = "SELECT pa.*, p.prenom || ' ' || p.nom AS photographe
+            FROM pack pa JOIN photographe p ON p.id = pa.id_photographe
+            WHERE pa.id = :id AND p.actif = 1";
+
+        if ($public) {
+            $sql .= ' AND pa.actif = 1';
+        }
+
+        $requete = self::$pdo->prepare($sql);
         $requete->execute(['id' => $id]);
         $ligne = $requete->fetch();
 
