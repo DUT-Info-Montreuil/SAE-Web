@@ -3,8 +3,97 @@ body {
     color: #23332f;
 }
 
+[data-bs-theme="dark"] {
+    --bs-body-bg: #222c28;
+    --bs-body-bg-rgb: 34, 44, 40;
+    --bs-body-color: #f0f3ef;
+    --bs-body-color-rgb: 240, 243, 239;
+    --bs-secondary-color: #c1cbc4;
+    --bs-secondary-color-rgb: 193, 203, 196;
+    --bs-border-color: #77877e;
+    --bs-link-color: #b6e4cc;
+    --bs-link-color-rgb: 182, 228, 204;
+    --bs-link-hover-color: #d7f4e3;
+    --bs-link-hover-color-rgb: 215, 244, 227;
+    --bs-success-text-emphasis: #a7d8bd;
+    --bs-danger-text-emphasis: #f3a5a9;
+}
+
+[data-bs-theme="dark"] body {
+    background-color: #151d19;
+    color: var(--bs-body-color);
+}
+
+[data-bs-theme="dark"] .navbar {
+    --bs-navbar-color: var(--bs-secondary-color);
+    --bs-navbar-hover-color: var(--bs-body-color);
+}
+
+[data-bs-theme="dark"] .text-success {
+    color: var(--bs-success-text-emphasis) !important;
+}
+
+[data-bs-theme="dark"] .text-danger {
+    color: var(--bs-danger-text-emphasis) !important;
+}
+
+[data-bs-theme="dark"] .small,
+[data-bs-theme="dark"] .form-text {
+    font-size: 0.9375rem;
+    line-height: 1.55;
+}
+
+[data-bs-theme="dark"] .surtitre {
+    font-size: 0.875rem;
+    letter-spacing: 0.08em;
+}
+
+[data-bs-theme="dark"] .alert-info {
+    --bs-alert-color: #d3ebe3;
+    --bs-alert-bg: #263c34;
+    --bs-alert-border-color: #668479;
+}
+
+[data-bs-theme="dark"] .btn-dark,
+[data-bs-theme="dark"] .btn-primary {
+    --bs-btn-color: #1b2b24;
+    --bs-btn-bg: #a7d8bd;
+    --bs-btn-border-color: #a7d8bd;
+    --bs-btn-hover-color: #1b2b24;
+    --bs-btn-hover-bg: #c0e8d1;
+    --bs-btn-hover-border-color: #c0e8d1;
+    --bs-btn-active-color: #1b2b24;
+    --bs-btn-active-bg: #95c7ac;
+    --bs-btn-active-border-color: #95c7ac;
+    --bs-btn-focus-shadow-rgb: 167, 216, 189;
+}
+
+[data-bs-theme="dark"] .btn-outline-dark,
+[data-bs-theme="dark"] .btn-outline-primary,
+[data-bs-theme="dark"] .btn-outline-secondary {
+    --bs-btn-color: #c0e8d1;
+    --bs-btn-border-color: #86ab97;
+    --bs-btn-hover-color: #1b2b24;
+    --bs-btn-hover-bg: #c0e8d1;
+    --bs-btn-hover-border-color: #c0e8d1;
+    --bs-btn-active-color: #1b2b24;
+    --bs-btn-active-bg: #a7d8bd;
+    --bs-btn-active-border-color: #a7d8bd;
+    --bs-btn-focus-shadow-rgb: 167, 216, 189;
+}
+
 .navbar-brand {
     letter-spacing: -0.06em;
+}
+
+.bouton-theme {
+    display: inline-grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    padding: 0;
+    font-size: 1.25rem;
+    line-height: 1;
 }
 
 .surtitre {
