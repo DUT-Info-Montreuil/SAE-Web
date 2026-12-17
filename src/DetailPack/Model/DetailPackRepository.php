@@ -1,7 +1,7 @@
 <?php
 
 require_once __DIR__ . '/../../Commun/BDD.php';
-require_once __DIR__ . '/../../Commun/Model/Pack.php';
+require_once __DIR__ . '/Pack.php';
 
 class DetailPackRepository extends BDD
 {
