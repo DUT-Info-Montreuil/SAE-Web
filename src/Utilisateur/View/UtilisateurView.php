@@ -43,4 +43,39 @@ class UtilisateurView extends Vue
         <?php
         $this->afficherPage('Mon espace');
     }
+
+    public function courriers(array $mails, array $erreurs): void
+    {
+        ob_start();
+        require __DIR__ . '/../../Commun/templates/espace.php';
+        ?>
+        <h1 class="h2 mb-3">E-mails de démonstration</h1>
+        <p class="alert alert-secondary">Les messages sont préparés et conservés ici. Aucun envoi réel n’a lieu automatiquement. Le bouton d’envoi nécessite un serveur mail configuré.</p>
+        <?php require __DIR__ . '/../../Commun/templates/erreurs.php'; ?>
+        <?php if ($mails === []): ?>
+            <p>Aucun message pour le moment.</p>
+        <?php endif; ?>
+        <?php foreach ($mails as $mail): ?>
+            <article class="card border-0 shadow-sm mb-3">
+                <div class="card-body p-4">
+                    <div class="d-flex flex-wrap justify-content-between gap-2"><h2 class="h5"><?= e($mail['objet']) ?></h2><span class="badge text-bg-light"><?= e($mail['statut']) ?></span></div>
+                    <p class="small text-body-secondary">Pour <?= e($mail['destinataire']) ?> · <?= e(dateFr($mail['date_creation'])) ?></p>
+                    <p class="texte-multiligne small"><?= e($mail['contenu']) ?></p>
+                    <?php if ($mail['erreur'] !== ''): ?><p class="text-danger"><?= e($mail['erreur']) ?></p><?php endif; ?>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a class="btn btn-outline-dark btn-sm" href="<?= e($mail['lien_suivi']) ?>">Ouvrir le suivi</a>
+                        <?php if ($mail['statut'] !== 'envoye'): ?>
+                            <form method="post" action="index.php?module=utilisateur&route=envoyer">
+                                <input type="hidden" name="csrf" value="<?= e(Csrf::jeton()) ?>">
+                                <input type="hidden" name="id" value="<?= (int) $mail['id'] ?>">
+                                <button class="btn btn-outline-secondary btn-sm" type="submit">Envoyer via le serveur mail</button>
+                            </form>
+                        <?php endif; ?>
+                    </div>
+                </div>
+            </article>
+        <?php endforeach; ?>
+        <?php
+        $this->afficherPage('Mes e-mails');
+    }
 }

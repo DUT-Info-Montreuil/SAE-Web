@@ -10,6 +10,7 @@
         <a class="btn btn-outline-dark btn-sm" href="index.php?module=reservation&route=planning">Mon planning</a>
         <a class="btn btn-outline-dark btn-sm" href="index.php?module=reservation&route=gerer">Mes demandes</a>
     <?php endif; ?>
+    <a class="btn btn-outline-dark btn-sm" href="index.php?module=utilisateur&route=courriers">E-mails de démonstration</a>
     <form method="post" action="index.php?module=utilisateur&route=deconnecter" class="ms-sm-auto">
         <input type="hidden" name="csrf" value="<?= e(Csrf::jeton()) ?>">
         <button class="btn btn-outline-secondary btn-sm" type="submit">Se déconnecter</button>

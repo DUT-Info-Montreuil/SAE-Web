@@ -22,6 +22,7 @@
                         <?php if (is_file(__DIR__ . '/../../DetailPack/Model/Pack.php')): ?>
                             <li class="nav-item"><a class="nav-link" href="index.php?module=detail&route=liste">Les prestations</a></li>
                         <?php endif; ?>
+                        <li class="nav-item"><a class="nav-link" href="index.php?module=suivi">Suivre ma demande</a></li>
                         <?php if ($utilisateur): ?>
                             <li class="nav-item"><a class="btn btn-dark btn-sm" href="index.php?module=utilisateur&route=espace">Mon espace</a></li>
                         <?php else: ?>

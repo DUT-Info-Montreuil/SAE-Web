@@ -22,6 +22,12 @@ class UtilisateurRouter
             case 'espace':
                 $controleur->espace();
                 break;
+            case 'courriers':
+                $controleur->courriers();
+                break;
+            case 'envoyer':
+                $controleur->envoyer();
+                break;
             default:
                 $controleur->erreur(404, 'Page introuvable.');
         }
