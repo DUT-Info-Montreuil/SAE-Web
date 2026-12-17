@@ -1,6 +1,7 @@
 <?php
 
 require_once __DIR__ . '/../../Commun/Controleur.php';
+require_once __DIR__ . '/../../Commun/Notifications.php';
 require_once __DIR__ . '/../Model/UtilisateurRepository.php';
 require_once __DIR__ . '/../View/UtilisateurView.php';
 
@@ -79,5 +80,35 @@ class UtilisateurController extends Controleur
         $repository = new UtilisateurRepository();
         $vue = new UtilisateurView();
         $vue->espace($photographe, $repository->chiffres((int) $photographe['id']));
+    }
+
+    public function courriers(): void
+    {
+        $photographe = Autorisations::exiger();
+        $repository = new Notifications();
+        $vue = new UtilisateurView();
+        $vue->courriers($repository->liste((int) $photographe['id']), []);
+    }
+
+    public function envoyer(): void
+    {
+        $photographe = Autorisations::exiger();
+        $this->verifierPost();
+        $id = $this->entier($_POST, 'id');
+        $repository = new Notifications();
+
+        if ($id === null) {
+            $this->erreur(400, 'Message invalide.');
+        }
+
+        try {
+            $envoye = $repository->envoyer($id, (int) $photographe['id']);
+            $_SESSION['message'] = $envoye ? 'Message remis au serveur mail. La réception finale dépend de ce serveur.' : 'Le serveur mail a refusé la remise du message.';
+            $this->rediriger('index.php?module=utilisateur&route=courriers');
+        } catch (DomainException $erreur) {
+            http_response_code(422);
+            $vue = new UtilisateurView();
+            $vue->courriers($repository->liste((int) $photographe['id']), [$erreur->getMessage()]);
+        }
     }
 }

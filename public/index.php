@@ -28,6 +28,7 @@ try {
     $modules = [
         'accueil' => 'Accueil',
         'utilisateur' => 'Utilisateur',
+        'suivi' => 'Suivi',
         'catalogue' => 'Catalogue',
         'detail' => 'DetailPack',
         'reservation' => 'Reservation'
