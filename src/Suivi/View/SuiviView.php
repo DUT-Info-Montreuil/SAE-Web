@@ -11,11 +11,11 @@ class SuiviView extends Vue
         <section class="card border-0 shadow-sm mx-auto panneau-etroit"><div class="card-body p-4 p-md-5">
             <p class="surtitre text-success">Gardons le lien</p>
             <h1 class="h2 mb-3">Suivre ma demande</h1>
-            <p>Ouvrez le lien personnel obtenu après votre demande, ou copiez son code ici.</p>
+            <p>Collez le lien personnel obtenu après votre demande ou le code complet qu’il contient.</p>
             <form method="get" action="index.php">
                 <input type="hidden" name="module" value="suivi">
-                <label class="form-label" for="code">Code de suivi</label>
-                <input class="form-control mb-3" id="code" name="code" minlength="64" maxlength="64" required autocomplete="off">
+                <label class="form-label" for="code">Lien ou code de suivi</label>
+                <input class="form-control mb-3" id="code" name="code" maxlength="2048" required autocomplete="off" spellcheck="false">
                 <button class="btn btn-dark" type="submit">Consulter ma demande</button>
             </form>
             <p class="small text-body-secondary mt-3 mb-0">Ce code est personnel. Une référence de réservation seule ne permet pas de consulter les coordonnées d’un client.</p>
@@ -47,9 +47,14 @@ class SuiviView extends Vue
             <?php else: ?>
                 <p class="alert alert-warning">Le photographe n’a pas pu accepter cette demande. Vous pouvez choisir une autre prestation ou une autre date.</p>
             <?php endif; ?>
-            <p class="small mb-2">Conservez l’adresse de cette page : elle contient votre lien personnel de suivi. Elle reste valable jusqu’au <?= e((new DateTimeImmutable($reservation['suivi_expiration']))->format('d/m/Y')) ?>.</p>
+            <div class="mb-3" id="copieLienSuivi" hidden>
+                <button class="btn btn-outline-dark btn-sm" type="button" id="copierLienSuivi">Copier le lien de suivi</button>
+                <span class="small ms-2" id="etatCopieLienSuivi" role="status"></span>
+            </div>
+            <p class="small mb-2">Conservez votre lien personnel de suivi. Il reste valable jusqu’au <?= e((new DateTimeImmutable($reservation['suivi_expiration']))->format('d/m/Y')) ?>.</p>
             <p class="small text-body-secondary mb-0">Aucun paiement n’est réalisé dans cette version. Les e-mails sont préparés dans une boîte de démonstration, sans envoi automatique.</p>
         </div></section>
+        <script src="js/suivi.js" defer></script>
         <?php
         $this->afficherPage('Ma demande');
     }

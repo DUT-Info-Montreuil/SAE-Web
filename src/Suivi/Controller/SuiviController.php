@@ -8,12 +8,21 @@ class SuiviController extends Controleur
 {
     public function afficher(): void
     {
-        $code = $this->texte($_GET, 'code');
+        $saisie = $this->texte($_GET, 'code');
         $vue = new SuiviView();
 
-        if ($code === '' && !isset($_GET['code'])) {
+        if (!isset($_GET['code'])) {
             $vue->rechercher();
             return;
+        }
+
+        $code = $saisie;
+        if (preg_match('/\Ahttps?:\/\//i', $saisie)) {
+            $lien = parse_url($saisie);
+            $parametres = [];
+            parse_str($lien['query'] ?? '', $parametres);
+            $code = ($parametres['module'] ?? '') === 'suivi'
+                ? $this->texte($parametres, 'code') : '';
         }
 
         if (!preg_match('/\A[a-f0-9]{64}\z/', $code)) {
@@ -28,6 +37,9 @@ class SuiviController extends Controleur
         }
 
         header('Referrer-Policy: no-referrer');
+        if ($saisie !== $code) {
+            $this->rediriger('index.php?module=suivi&code=' . $code);
+        }
         $vue->afficher($reservation);
     }
 }
