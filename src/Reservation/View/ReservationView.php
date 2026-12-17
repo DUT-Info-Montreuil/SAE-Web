@@ -24,7 +24,9 @@ class ReservationView extends Vue
                         <label for="dateReservation" class="form-label">Date de la séance</label>
                         <input type="date" class="form-control" id="dateReservation" name="date" value="<?= e($date) ?>" min="<?= date('Y-m-d') ?>" max="<?= date('Y-m-d', strtotime('+180 days')) ?>" required>
                     </div>
-                    <div class="col-sm-4"><button class="btn btn-outline-primary w-100">Voir les horaires</button></div>
+                    <div class="col-sm-4" id="chargementHorairesManuel">
+                        <button class="btn btn-outline-primary w-100" type="submit">Voir les horaires</button>
+                    </div>
                 </form>
                 <p id="etatCreneaux" role="status" class="small mt-3 mb-0"><?= count($creneaux) ?> horaire(s) disponible(s).</p>
             </section>

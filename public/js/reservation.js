@@ -44,4 +44,5 @@ $(function () {
 
     formulaire.on('submit', chargerCreneaux);
     $('#dateReservation').on('change', chargerCreneaux);
+    $('#chargementHorairesManuel').addClass('d-none');
 });
