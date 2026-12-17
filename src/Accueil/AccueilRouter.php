@@ -9,12 +9,10 @@ class AccueilRouter
         $controleur = new AccueilController();
         $route = $_GET['route'] ?? 'afficher';
 
-        switch ($route) {
-            case 'afficher':
-                $controleur->afficher();
-                break;
-            default:
-                $controleur->erreur(404, 'Page introuvable.');
+        if ($route !== 'afficher') {
+            $controleur->erreur(404, 'Page introuvable.');
         }
+
+        $controleur->afficher();
     }
 }
